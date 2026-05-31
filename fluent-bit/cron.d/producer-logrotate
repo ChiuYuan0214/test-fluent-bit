@@ -1,0 +1,1 @@
+* * * * * root /usr/sbin/logrotate -s /fluent-bit/state/logrotate.status /etc/logrotate.d/producer >> /proc/1/fd/1 2>> /proc/1/fd/2

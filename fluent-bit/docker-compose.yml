@@ -1,0 +1,24 @@
+services:
+  fluent-bit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fluent-bit-local-test
+    restart: unless-stopped
+    ports:
+      - "2020:2020"
+    volumes:
+      # 會覆蓋 Dockerfile 的 COPY .
+      - ./fluent-bit:/fluent-bit/etc:ro
+
+      # log 檔路徑
+      - ../logs:/logs
+
+      # 持久存儲 fluent-bit sqlite offset DB + fs buffer + DLQ rejected chunks.
+      - ../state:/fluent-bit/state
+
+      # fluent-bit 自己的 runtime log
+      - ../runtime-logs:/fluent-bit-host-logs
+
+      # locql backup 路徑
+      - ../backup:/fluent-bit-backup
